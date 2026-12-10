@@ -4,69 +4,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VÉLORA AI OFFICE</title>
+<title>VÉLORA AI COMPANY</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d0b;color:white;font-family:Arial}
-header{padding:18px;background:#101b15;border-bottom:1px solid #39ff88}
-h1{color:#39ff88;margin:0;font-size:25px}
-header p{color:#aaa;margin:6px 0}
-main{padding:15px}
-.status{color:#39ff88;margin:12px 0}
-.floor{border:1px solid #285b3b;background:#101a14;
-border-radius:14px;padding:15px;margin:15px 0}
-.floor h2{color:#39ff88}
-.room{background:#19271e;border:1px solid #315c3e;
-border-radius:10px;padding:12px;margin:10px 0}
-.person{font-size:30px}
-.name{color:#7dffa9;font-weight:bold}
-small{color:#bbb}
-button{background:#39ff88;color:#07110a;border:0;
-border-radius:8px;padding:12px;font-weight:bold;margin-top:8px}
-#view{height:180px;background:linear-gradient(135deg,#14291d,#050806);
-border:1px solid #39ff88;border-radius:12px;
-display:flex;align-items:center;justify-content:center;
-text-align:center;font-size:20px;color:#39ff88}
+body{margin:0;background:#050907;color:#eaffef;font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:#09150e;border-bottom:1px solid #19ff75}
+h1{color:#19ff75;letter-spacing:4px;margin:5px}
+header p{color:#9bb9a5}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
+button{background:#10251a;color:#7dffac;border:1px solid #19ff75;padding:11px 16px;border-radius:8px}
+button:active{background:#19ff75;color:#001b0a}
+main{max-width:1000px;margin:auto;padding:15px}
+.status{color:#19ff75;text-align:center;margin:15px}
+.floor{margin:22px 0;padding:18px;background:#0b1710;border:1px solid #176b3b;border-radius:15px}
+.floor h2{color:#19ff75;font-size:18px}
+.office{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+.worker{background:linear-gradient(145deg,#14251b,#07100b);border:1px solid #245b39;border-radius:12px;padding:18px 10px;text-align:center;min-height:130px}
+.person{font-size:35px}
+.worker strong{display:block;color:#b7ffce;margin:9px 0}
+.worker small{color:#91a99a}
+.room{background:#10251a;padding:18px;border-radius:12px;margin-top:12px;text-align:center}
+#boss{font-size:50px;text-align:center;margin:20px}
+#message{text-align:center;color:#19ff75;min-height:25px}
+footer{text-align:center;padding:25px;color:#668a73}
 </style>
 </head>
 <body>
 <header>
-<h1>VÉLORA AI OFFICE</h1>
-<p>Perusahaan Kecerdasan Buatan</p>
+<h1>VÉLORA</h1>
+<strong>AI COMPANY</strong>
+<p>KANTOR KECERDASAN BUATAN</p>
 </header>
+
+<nav>
+<button onclick="showFloor(1)">Lantai 1</button>
+<button onclick="showFloor(2)">Lantai 2</button>
+<button onclick="showFloor(3)">Lantai 3</button>
+<button onclick="bossTalk()">Panggil BOS</button>
+</nav>
+
 <main>
-<div class="status">● SISTEM KANTOR SIAP</div>
-<div id="view">VÉLORA<br>AI COMPANY</div>
+<div class="status">● SISTEM KANTOR AKTIF</div>
+<div id="boss">👔</div>
+<div id="message">VÉLORA BOS siap memimpin perusahaan.</div>
 
-<section class="floor">
-<h2>LANTAI 1 — OPERASIONAL</h2>
-<div class="room"><div class="person">👨‍💻</div>
-<div class="name">AI RISET</div><small>Meneliti ide konten</small></div>
-<div class="room"><div class="person">👩‍💻</div>
-<div class="name">AI PENULIS</div><small>Membuat naskah</small></div>
-<div class="room"><div class="person">👨‍💻</div>
-<div class="name">AI DESAIN</div><small>Merancang desain</small></div>
-<div class="room"><div class="person">👩‍💻</div>
-<div class="name">AI VIDEO</div><small>Menyusun storyboard</small></div>
-<div class="room"><div class="person">👨‍💻</div>
-<div class="name">AI YOUTUBE</div><small>Mengelola konten</small></div>
+<section class="floor" id="floor1">
+<h2>🏢 LANTAI 1 — OPERASIONAL</h2>
+<div class="office">
+<div class="worker"><div class="person">👨‍💻</div><strong>AI RISET</strong><small>Penelitian ide</small></div>
+<div class="worker"><div class="person">👩‍💻</div><strong>AI PENULIS</strong><small>Pembuatan naskah</small></div>
+<div class="worker"><div class="person">👨‍🎨</div><strong>AI DESAIN</strong><small>Desain visual</small></div>
+<div class="worker"><div class="person">👩‍💻</div><strong>AI VIDEO</strong><small>Storyboard video</small></div>
+<div class="worker"><div class="person">👨‍💻</div><strong>AI YOUTUBE</strong><small>Pengelolaan konten</small></div>
+</div>
 </section>
 
-<section class="floor">
-<h2>LANTAI 2 — MANAJEMEN</h2>
-<div class="room">👨‍💼 VÉLORA MANAJER</div>
-<div class="room">👩‍💼 AI PEMASARAN</div>
-<div class="room">👨‍💼 AI ANALISIS</div>
+<section class="floor" id="floor2">
+<h2>🏢 LANTAI 2 — MANAJEMEN</h2>
+<div class="office">
+<div class="worker"><div class="person">👨‍💼</div><strong>VÉLORA MANAJER</strong><small>Pengatur pekerjaan</small></div>
+<div class="worker"><div class="person">👩‍💼</div><strong>AI PEMASARAN</strong><small>Promosi perusahaan</small></div>
+<div class="worker"><div class="person">👨‍💼</div><strong>AI ANALISIS</strong><small>Evaluasi hasil</small></div>
+</div>
 </section>
 
-<section class="floor">
-<h2>LANTAI 3 — EKSEKUTIF</h2>
-<div class="room">👔 VÉLORA BOS — DIREKTUR</div>
-<div class="room">💼 AI KEUANGAN</div>
+<section class="floor" id="floor3">
+<h2>🏢 LANTAI 3 — EKSEKUTIF</h2>
+<div class="office">
+<div class="worker"><div class="person">👔</div><strong>VÉLORA BOS</strong><small>Direktur perusahaan</small></div>
+<div class="worker"><div class="person">💼</div><strong>AI KEUANGAN</strong><small>Laporan keuangan</small></div>
+</div>
 <div class="room">🖥️ RUANG KENDALI PEMILIK</div>
 </section>
-
-<p style="color:#39ff88">VÉLORA AI COMPANY © 2026</p>
 </main>
+
+<footer>VÉLORA AI COMPANY © 2026</footer>
+
+<script>
+function showFloor(n){
+document.getElementById("floor"+n).scrollIntoView({behavior:"smooth"});
+}
+function bossTalk(){
+document.getElementById("message").textContent=
+"VÉLORA BOS: Selamat datang. Mari kita periksa pekerjaan seluruh divisi.";
+if("speechSynthesis" in window){
+let suara=new SpeechSynthesisUtterance("Selamat datang. Mari kita periksa pekerjaan seluruh divisi.");
+suara.lang="id-ID";
+speechSynthesis.speak(suara);
+}
+}
+</script>
 </body>
 </html>
+
