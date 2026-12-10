@@ -3,96 +3,266 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VÉLORA AI COMPANY</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#050907;color:#eaffef;font-family:Arial,sans-serif}
-header{padding:20px;text-align:center;background:#09150e;border-bottom:1px solid #19ff75}
-h1{color:#19ff75;letter-spacing:4px;margin:5px}
-header p{color:#9bb9a5}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
-button{background:#10251a;color:#7dffac;border:1px solid #19ff75;padding:11px 16px;border-radius:8px}
+body{margin:0;background:#030806;color:#eaffef;font-family:Arial,sans-serif;overflow-x:hidden}
+header{height:65px;background:#07140c;border-bottom:1px solid #19ff75;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.logo{font-size:22px;font-weight:bold;letter-spacing:4px;color:#19ff75}
+.live{font-size:11px;color:#19ff75}
+main{max-width:1200px;margin:auto;padding:14px}
+h2{font-size:16px;color:#19ff75;margin:8px 0}
+.panel{background:#09170f;border:1px solid #17472b;border-radius:12px;padding:13px;margin-bottom:12px}
+#scene{height:62vh;min-height:380px;width:100%;display:block;border:1px solid #17472b;border-radius:12px;background:#061009;touch-action:none}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+button{background:#10291a;color:#a5ffc1;border:1px solid #1c9b50;border-radius:8px;padding:11px 13px;font-weight:bold}
 button:active{background:#19ff75;color:#001b0a}
-main{max-width:1000px;margin:auto;padding:15px}
-.status{color:#19ff75;text-align:center;margin:15px}
-.floor{margin:22px 0;padding:18px;background:#0b1710;border:1px solid #176b3b;border-radius:15px}
-.floor h2{color:#19ff75;font-size:18px}
-.office{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
-.worker{background:linear-gradient(145deg,#14251b,#07100b);border:1px solid #245b39;border-radius:12px;padding:18px 10px;text-align:center;min-height:130px}
-.person{font-size:35px}
-.worker strong{display:block;color:#b7ffce;margin:9px 0}
-.worker small{color:#91a99a}
-.room{background:#10251a;padding:18px;border-radius:12px;margin-top:12px;text-align:center}
-#boss{font-size:50px;text-align:center;margin:20px}
-#message{text-align:center;color:#19ff75;min-height:25px}
-footer{text-align:center;padding:25px;color:#668a73}
+button.active{background:#19ff75;color:#001b0a}
+#status{color:#19ff75;font-size:13px;min-height:35px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#102017;border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;color:#19ff75;font-size:22px}
+.stat small{color:#9bb6a3}
+.staff{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.person{background:#102017;border:1px solid #1b5130;border-radius:9px;padding:10px;font-size:13px}
+.person b{color:#a5ffc1}
+footer{text-align:center;color:#688c73;font-size:11px;padding:20px}
+@media(min-width:700px){.staff{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
 <body>
 <header>
-<h1>VÉLORA</h1>
-<strong>AI COMPANY</strong>
-<p>KANTOR KECERDASAN BUATAN</p>
+<div class="logo">VÉLORA</div>
+<div class="live">● SISTEM KANTOR AKTIF</div>
 </header>
-
-<nav>
-<button onclick="showFloor(1)">Lantai 1</button>
-<button onclick="showFloor(2)">Lantai 2</button>
-<button onclick="showFloor(3)">Lantai 3</button>
-<button onclick="bossTalk()">Panggil BOS</button>
-</nav>
-
 <main>
-<div class="status">● SISTEM KANTOR AKTIF</div>
-<div id="boss">👔</div>
-<div id="message">VÉLORA BOS siap memimpin perusahaan.</div>
-
-<section class="floor" id="floor1">
-<h2>🏢 LANTAI 1 — OPERASIONAL</h2>
-<div class="office">
-<div class="worker"><div class="person">👨‍💻</div><strong>AI RISET</strong><small>Penelitian ide</small></div>
-<div class="worker"><div class="person">👩‍💻</div><strong>AI PENULIS</strong><small>Pembuatan naskah</small></div>
-<div class="worker"><div class="person">👨‍🎨</div><strong>AI DESAIN</strong><small>Desain visual</small></div>
-<div class="worker"><div class="person">👩‍💻</div><strong>AI VIDEO</strong><small>Storyboard video</small></div>
-<div class="worker"><div class="person">👨‍💻</div><strong>AI YOUTUBE</strong><small>Pengelolaan konten</small></div>
+<div class="panel">
+<h2>VÉLORA AI COMPANY</h2>
+<div style="font-size:12px;color:#9bb6a3">PUSAT OPERASIONAL KECERDASAN BUATAN</div>
 </div>
-</section>
 
-<section class="floor" id="floor2">
-<h2>🏢 LANTAI 2 — MANAJEMEN</h2>
-<div class="office">
-<div class="worker"><div class="person">👨‍💼</div><strong>VÉLORA MANAJER</strong><small>Pengatur pekerjaan</small></div>
-<div class="worker"><div class="person">👩‍💼</div><strong>AI PEMASARAN</strong><small>Promosi perusahaan</small></div>
-<div class="worker"><div class="person">👨‍💼</div><strong>AI ANALISIS</strong><small>Evaluasi hasil</small></div>
-</div>
-</section>
+<canvas id="scene"></canvas>
 
-<section class="floor" id="floor3">
-<h2>🏢 LANTAI 3 — EKSEKUTIF</h2>
-<div class="office">
-<div class="worker"><div class="person">👔</div><strong>VÉLORA BOS</strong><small>Direktur perusahaan</small></div>
-<div class="worker"><div class="person">💼</div><strong>AI KEUANGAN</strong><small>Laporan keuangan</small></div>
+<div class="controls">
+<button class="active" onclick="lantai(0,this)">SELURUH KANTOR</button>
+<button onclick="lantai(1,this)">LANTAI 1</button>
+<button onclick="lantai(2,this)">LANTAI 2</button>
+<button onclick="lantai(3,this)">LANTAI 3</button>
+<button onclick="kamera()">PUTAR KAMERA</button>
 </div>
-<div class="room">🖥️ RUANG KENDALI PEMILIK</div>
-</section>
+
+<div class="panel">
+<h2>RUANG KENDALI PEMILIK</h2>
+<div id="status">VÉLORA BOS sedang memeriksa kantor.</div>
+<div class="controls">
+<button onclick="panggilBos()">PANGGIL VÉLORA BOS</button>
+<button onclick="laporan()">LAPORAN KANTOR</button>
+</div>
+<div class="stats">
+<div class="stat"><b>10</b><small>Karyawan AI</small></div>
+<div class="stat"><b>3</b><small>Lantai kantor</small></div>
+<div class="stat"><b>AKTIF</b><small>Sistem simulasi</small></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>DAFTAR KARYAWAN</h2>
+<div class="staff">
+<div class="person">👨‍💻 <b>AI RISET</b><br>Penelitian ide</div>
+<div class="person">👩‍💻 <b>AI PENULIS</b><br>Pembuatan naskah</div>
+<div class="person">🎨 <b>AI DESAIN</b><br>Desain visual</div>
+<div class="person">🎬 <b>AI VIDEO</b><br>Storyboard</div>
+<div class="person">📺 <b>AI YOUTUBE</b><br>Pengelolaan konten</div>
+<div class="person">👨‍💼 <b>VÉLORA MANAJER</b><br>Manajemen</div>
+<div class="person">📢 <b>AI PEMASARAN</b><br>Promosi</div>
+<div class="person">📊 <b>AI ANALISIS</b><br>Evaluasi</div>
+<div class="person">👔 <b>VÉLORA BOS</b><br>Direktur</div>
+<div class="person">💼 <b>AI KEUANGAN</b><br>Keuangan</div>
+</div>
+</div>
 </main>
+<footer>VÉLORA AI COMPANY © 2026 • SISTEM KANTOR DIGITAL</footer>
 
-<footer>VÉLORA AI COMPANY © 2026</footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
-<script>
-function showFloor(n){
-document.getElementById("floor"+n).scrollIntoView({behavior:"smooth"});
+const canvas=document.getElementById('scene');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x061009);
+scene.fog=new THREE.Fog(0x061009,35,75);
+
+const camera=new THREE.PerspectiveCamera(45,1,.1,150);
+camera.position.set(20,16,25);
+
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.target.set(0,5,0);
+controls.maxPolarAngle=Math.PI/2;
+controls.minDistance=9;
+controls.maxDistance=45;
+
+scene.add(new THREE.HemisphereLight(0xcaffdc,0x14251a,2));
+const sun=new THREE.DirectionalLight(0xffffff,2.5);
+sun.position.set(12,22,15);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+scene.add(sun);
+
+const mat=(color,metal=0,rough=.5)=>new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough});
+const black=mat(0x101a14,.25);
+const wall=mat(0x18291e);
+const floorMat=mat(0x25382b,.3);
+const neon=mat(0x19ff75,.2,.25);
+const screenMat=new THREE.MeshStandardMaterial({color:0x19ff75,emissive:0x087c34,emissiveIntensity:1.4});
+const glass=new THREE.MeshStandardMaterial({color:0x174a30,transparent:true,opacity:.42});
+const skin=mat(0xd6a17c);
+const suit=mat(0x17231b);
+
+function box(parent,x,y,z,w,h,d,m){
+const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;
+parent.add(o);return o;
 }
-function bossTalk(){
-document.getElementById("message").textContent=
-"VÉLORA BOS: Selamat datang. Mari kita periksa pekerjaan seluruh divisi.";
-if("speechSynthesis" in window){
-let suara=new SpeechSynthesisUtterance("Selamat datang. Mari kita periksa pekerjaan seluruh divisi.");
-suara.lang="id-ID";
-speechSynthesis.speak(suara);
+
+// Lantai dan gedung
+box(scene,0,-.5,0,17,1,14,black);
+for(let f=0;f<3;f++){
+const y=f*4;
+box(scene,0,y,0,16,.22,13,floorMat);
+box(scene,0,y+2,-6.4,16,4,.2,wall);
+box(scene,-7.9,y+2,0,.2,4,13,wall);
+box(scene,7.9,y+2,0,.2,4,13,wall);
+box(scene,0,y+3.95,0,16,.12,13,neon);
+for(let x of [-7.5,7.5])
+for(let z of [-6,6])
+box(scene,x,y+2,z,.18,3.8,.18,neon);
+}
+
+// Lampu kantor
+for(let f=0;f<3;f++){
+for(let x of [-4,0,4]){
+const lamp=new THREE.PointLight(0x35ff85,22,9);
+lamp.position.set(x,f*4+3.4,-1);
+scene.add(lamp);
 }
 }
+
+// Meja dan komputer
+function meja(x,y,z){
+box(scene,x,y+.85,z,1.9,.13,1.1,black);
+box(scene,x-.75,y+.4,z,.12,.8,.12,neon);
+box(scene,x+.75,y+.4,z,.12,.8,.12,neon);
+box(scene,x,y+1.35,z-.25,.9,.65,.1,black);
+box(scene,x,y+1.35,z-.31,.78,.5,.035,screenMat);
+box(scene,x,y+1.02,z+.3,.5,.08,.4,black);
+}
+
+// Karakter manusia 3D sederhana
+function manusia(x,y,z,isBoss=false){
+const g=new THREE.Group();
+const pakaian=isBoss?mat(0x080d0a):suit;
+box(g,0,.95,0,.58,.85,.35,pakaian);
+const kepala=new THREE.Mesh(new THREE.SphereGeometry(.24,16,16),skin);
+kepala.position.y=1.58;g.add(kepala);
+const rambut=new THREE.Mesh(new THREE.SphereGeometry(.245,16,10),black);
+rambut.scale.set(1,.48,1);rambut.position.y=1.72;g.add(rambut);
+for(let a of [-.16,.16]){
+box(g,a,.32,0,.16,.65,.18,black);
+box(g,a*2,.92,.0,.14,.65,.15,pakaian);
+}
+if(isBoss){
+box(g,0,1.12,.19,.09,.45,.04,neon);
+}
+g.position.set(x,y,z);
+scene.add(g);return g;
+}
+
+const staff=[];
+const posisi=[
+[-5,0,1],[-2.5,0,1],[0,0,1],[2.5,0,1],[5,0,1],
+[-3,4,1],[0,4,1],[3,4,1],
+[-2,8,1],[2,8,1]
+];
+
+posisi.forEach((p,i)=>{
+const [x,y,z]=p;
+meja(x,y,z);
+staff.push(manusia(x,y,z+1.6,i===8));
+});
+
+// Ruang direktur dan ruang kendali
+box(scene,0,8.15,-3.8,5,.12,3,neon);
+box(scene,0,9,-4.8,2.5,1.5,.12,black);
+box(scene,0,9,-4.9,2.2,1.2,.04,screenMat);
+box(scene,4,8.4,-3,1.8,.1,1,black);
+
+const grid=new THREE.GridHelper(70,35,0x19ff75,0x123d25);
+grid.position.y=-1.02;scene.add(grid);
+
+let patrol=0;
+let paused=false;
+let rotate=false;
+function animate(){
+requestAnimationFrame(animate);
+if(!paused){
+patrol+=.008;
+const bos=staff[8];
+bos.position.x=-2+Math.sin(patrol)*2.3;
+bos.position.z=1.6+Math.cos(patrol)*1.5;
+bos.rotation.y=Math.sin(patrol)*.5;
+}
+if(rotate)scene.rotation.y+=.002;
+controls.update();
+renderer.render(scene,camera);
+}
+animate();
+
+function resize(){
+const w=canvas.clientWidth,h=canvas.clientHeight;
+renderer.setSize(w,h,false);
+camera.aspect=w/h;camera.updateProjectionMatrix();
+}
+window.addEventListener('resize',resize);
+resize();
+
+window.lantai=function(n,btn){
+document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+if(n===0){
+camera.position.set(20,16,25);controls.target.set(0,5,0);
+}else{
+camera.position.set(15,n*4+3,17);
+controls.target.set(0,(n-1)*4+1.5,0);
+}
+document.getElementById('status').textContent=
+n===0?'Menampilkan seluruh gedung VÉLORA.':'Kamera menuju lantai '+n+'.';
+};
+window.kamera=function(){
+rotate=!rotate;
+document.getElementById('status').textContent=
+rotate?'Kamera berputar otomatis.':'Kamera otomatis dihentikan.';
+};
+window.panggilBos=function(){
+paused=true;
+document.getElementById('status').textContent=
+'VÉLORA BOS: Saya siap menerima arahan pemilik perusahaan.';
+if('speechSynthesis' in window){
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance('Saya siap menerima arahan pemilik perusahaan.');
+u.lang='id-ID';speechSynthesis.speak(u);
+}
+};
+window.laporan=function(){
+document.getElementById('status').textContent=
+'Laporan simulasi: 10 karakter, 3 lantai, dan ruang kendali telah dimuat. Data pekerjaan nyata belum terhubung.';
+};
 </script>
 </body>
 </html>
