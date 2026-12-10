@@ -190,13 +190,21 @@ camera.updateProjectionMatrix();
 window.addEventListener('resize',resize);
 resize();
 
+  
 function animate(){
-requestAnimationFrame(animate);
-t+=.01;
-workers[8].position.x=-2+Math.sin(t)*2;
-renderer.render(scene,camera);
+  requestAnimationFrame(animate);
+  t += 0.01;
+
+  workers.forEach((worker, i) => {
+    if (worker) {
+      worker.position.x += Math.sin(t + i) * 0.003;
+    }
+  });
+
+  renderer.render(scene,camera);
 }
 animate();
+  
 
 window.lantai=function(n){
 camera.position.set(15,n===0?15:n*4+3,20);
