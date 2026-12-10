@@ -84,7 +84,139 @@ footer{text-align:center;color:#688c73;font-size:11px;padding:20px}
 </main>
 <footer>VÉLORA AI COMPANY © 2026 • SISTEM KANTOR DIGITAL</footer>
 
-<script type="module">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const canvas=document.getElementById('scene');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x07130b);
+
+const camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+camera.position.set(17,15,22);
+camera.lookAt(0,5,0);
+
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x173322,2));
+const light=new THREE.DirectionalLight(0xffffff,2);
+light.position.set(10,20,10);
+scene.add(light);
+
+function box(x,y,z,w,h,d,color){
+const mesh=new THREE.Mesh(
+new THREE.BoxGeometry(w,h,d),
+new THREE.MeshStandardMaterial({color:color})
+);
+mesh.position.set(x,y,z);
+mesh.castShadow=true;
+mesh.receiveShadow=true;
+scene.add(mesh);
+return mesh;
+}
+
+// Dasar gedung
+box(0,-.5,0,17,1,14,0x14251a);
+
+// Gedung tiga lantai
+for(let f=0;f<3;f++){
+let y=f*4;
+box(0,y,0,16,.2,13,0x294332);
+box(0,y+2,-6.4,16,4,.2,0x12251a);
+box(-7.9,y+2,0,.2,4,13,0x12251a);
+box(7.9,y+2,0,.2,4,13,0x12251a);
+box(0,y+3.9,0,16,.12,13,0x19ff75);
+}
+
+// Meja dan komputer
+for(let f=0;f<3;f++){
+for(let i=0;i<3;i++){
+let x=-4+i*4,y=f*4;
+box(x,y+.8,1,1.8,.15,1,0x101b14);
+box(x,y+1.3,.7,.9,.8,.1,0x19ff75);
+}
+}
+
+// Karakter 3D
+function person(x,y,z,boss=false){
+let group=new THREE.Group();
+const shirt=new THREE.MeshStandardMaterial({
+color:boss?0x050505:0x17452b
+});
+let body=new THREE.Mesh(
+new THREE.BoxGeometry(.6,.9,.35),shirt);
+body.position.y=.9;
+group.add(body);
+
+let head=new THREE.Mesh(
+new THREE.SphereGeometry(.25,16,16),
+new THREE.MeshStandardMaterial({color:0xd9a47c}));
+head.position.y=1.55;
+group.add(head);
+
+let legs=new THREE.Mesh(
+new THREE.BoxGeometry(.4,.65,.25),
+new THREE.MeshStandardMaterial({color:0x111111}));
+legs.position.y=.25;
+group.add(legs);
+
+group.position.set(x,y,z);
+scene.add(group);
+return group;
+}
+
+const workers=[];
+for(let i=0;i<10;i++){
+let floor=i<5?0:i<8?1:2;
+let x=-4+(i%5)*2;
+let y=floor*4;
+workers.push(person(x,y,2,i===8));
+}
+
+const grid=new THREE.GridHelper(60,30,0x19ff75,0x163522);
+grid.position.y=-1;
+scene.add(grid);
+
+let t=0;
+function resize(){
+let w=canvas.clientWidth;
+let h=canvas.clientHeight;
+renderer.setSize(w,h,false);
+camera.aspect=w/h;
+camera.updateProjectionMatrix();
+}
+window.addEventListener('resize',resize);
+resize();
+
+function animate(){
+requestAnimationFrame(animate);
+t+=.01;
+workers[8].position.x=-2+Math.sin(t)*2;
+renderer.render(scene,camera);
+}
+animate();
+
+window.lantai=function(n){
+camera.position.set(15,n===0?15:n*4+3,20);
+camera.lookAt(0,n===0?5:(n-1)*4,0);
+};
+window.kamera=function(){
+camera.position.x+=2;
+camera.lookAt(0,5,0);
+};
+window.panggilBos=function(){
+document.getElementById('status').textContent=
+'VÉLORA BOS: Siap menerima arahan pemilik.';
+};
+window.laporan=function(){
+document.getElementById('status').textContent=
+'Simulasi: 10 karyawan dan 3 lantai telah dimuat.';
+};
+</script>
+</body>
+</html>
+
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
